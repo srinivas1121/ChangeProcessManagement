@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Risk Score Brief</title>
+  <style>
+    /* Print-optimized one-page layout (A4) */
+    @page { size: A4; margin: 20mm }
+    html,body{height:100%;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#222}
+    .page{box-sizing:border-box;width:210mm;min-height:297mm;padding:20mm;display:flex;flex-direction:column}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    h1{font-size:20px;margin:0}
+    .meta{font-size:12px;color:#666}
+    section{flex:1}
+    h2{font-size:14px;margin:12px 0 6px}
+    p{margin:6px 0;font-size:12.5px;line-height:1.35}
+    ul{margin:6px 0 6px 18px;font-size:12.5px}
+    .box{border:1px solid #e0e0e0;padding:10px;border-radius:4px;background:#fbfbfb}
+    .actions{display:flex;gap:12px;margin-top:12px}
+    .note{font-size:11px;color:#555;margin-top:10px}
+    footer{font-size:11px;color:#666;margin-top:14px}
+    /* Ensure content fits one printed page */
+    .spacer{flex:0}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Risk Score — One‑Page Brief</h1>
+      <div class="meta">Prepared for: Change Management Team</div>
+    </header>
+
+    <section>
+      <h2>What we measure</h2>
+      <p>We collect a short set of questions about the deployment. Each answer is a number from <strong>1 (low risk)</strong> to <strong>5 (high risk)</strong>.</p>
+
+      <h2>How the Risk Score is computed (simple)</h2>
+      <ol>
+        <li>Add the numeric answers together to get a <strong>total score</strong>.</li>
+        <li>Compute the <strong>average</strong> by dividing total by the number of questions answered.</li>
+        <li>Classify the average into risk levels:</li>
+      </ol>
+      <div class="box">
+        <strong>Classification</strong>
+        <ul>
+          <li><strong>Low</strong> — average ≤ 2.0 → proceed with standard process</li>
+          <li><strong>Medium</strong> — 2.0 &lt; average ≤ 3.5 → require team‑lead review</li>
+          <li><strong>High</strong> — average &gt; 3.5 → ELT approval required</li>
+        </ul>
+      </div>
+
+      <h2>Quick examples</h2>
+      <ul>
+        <li>All answers = 1 → average = 1 → <strong>Low</strong></li>
+        <li>All answers = 3 → average = 3 → <strong>Medium</strong></li>
+        <li>Several 5s and 4s → average &gt; 3.5 → <strong>High</strong></li>
+      </ul>
+
+      <h2>Key rules & behaviour</h2>
+      <ul>
+        <li>All risk questions must be answered before submitting the form.</li>
+        <li>Values outside 1–5 are corrected to the closest valid value (1 or 5).</li>
+        <li>If a field is missing (UI blocks this normally) the engine can still compute from available answers, but the form should not allow that.</li>
+      </ul>
+
+      <h2>Who acts on each level</h2>
+      <ul>
+        <li><strong>Low:</strong> proceed normally.</li>
+        <li><strong>Medium:</strong> team lead reviews and confirms mitigations.</li>
+        <li><strong>High:</strong> pause deployment until ELT approval is granted.</li>
+      </ul>
+
+      <p class="note">Note: This brief is intentionally non‑technical. For engineering details (exact calculation rules and where the code lives), see the Risk Engine module in the codebase.</p>
+    </section>
+
+    <footer>
+      <div>Contact: Change Management Engineering</div>
+      <div style="margin-top:6px">How to get a PDF: open this file in the browser and choose <em>Print → Save as PDF</em> (recommended: A4, portrait).</div>
+    </footer>
+  </div>
+</body>
+</html>
